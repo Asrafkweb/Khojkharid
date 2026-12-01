@@ -39,7 +39,7 @@
   --color-background: #0F171A;
   --color-surface: #172125;
   --color-text: #E7EEF0;
-  --color-muted: #A3B4B9;
+  --color-muted: #B7C6CA;
   --color-border: #2A3A40;
   --color-focus: #7DB2FF;
   --shadow-soft: 0 8px 28px rgba(0, 0, 0, .35);
@@ -122,7 +122,9 @@ a:hover { color: var(--color-link-hover); }
 .logo__img--dark { display: none; }
 :root[data-theme="dark"] .logo__img--light { display: none; }
 :root[data-theme="dark"] .logo__img--dark { display: block; }
-.site-header .search { flex: 1; max-width: 420px; margin-left: auto; box-shadow: none; }
+.site-header .search { flex: 1 1 0; min-width: 0; max-width: 420px; margin-left: auto; box-shadow: none; }
+.site-header .search input { min-width: 0; }
+.nav { flex: none; }
 .nav__list { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .nav__link { display: block; padding: .5rem .85rem; border-radius: var(--radius-pill); color: var(--color-text); text-decoration: none; font-weight: 600; }
 .nav__link:hover { background: var(--color-secondary); }
@@ -308,7 +310,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .cat-icon__circle { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-secondary); color: var(--color-link); border: 1.5px solid transparent; transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
 .cat-icon:hover .cat-icon__circle, .cat-icon:focus-visible .cat-icon__circle { transform: translateY(-3px); border-color: var(--color-primary); background: var(--color-accent); }
 .cat-icon__name { font-size: .85rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.cat-icon__count { font-size: .75rem; color: var(--color-muted); }
+.cat-icon__count { font-size: .8rem; color: var(--color-muted); }
 
 /* ---- Card details ---- */
 .card__category a { display: inline-block; padding: .12rem .6rem; border-radius: var(--radius-pill); background: var(--color-secondary); color: var(--color-link); font-size: .75rem; font-weight: 600; text-decoration: none; }
@@ -366,7 +368,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
 /* Share icon in the corner of a product photo (product page and cards) */
 .product__media { position: relative; }
-.share-btn { position: absolute; top: .75rem; right: .75rem; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; color: var(--color-link); cursor: pointer; box-shadow: var(--shadow-soft); }
+.share-btn { position: absolute; top: .75rem; right: .75rem; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-link); cursor: pointer; box-shadow: var(--shadow-soft); }
 .share-btn:hover { background: var(--color-secondary); border-color: var(--color-primary); }
 .share-btn[hidden] { display: none; }
 .share-btn--card { top: .6rem; right: .6rem; width: 40px; height: 40px; }

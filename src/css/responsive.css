@@ -59,24 +59,31 @@
 @media (max-width: 560px) {
   body { font-size: 1.0625rem; line-height: 1.6; }
   .container { width: min(100% - 1.5rem, 1120px); }
-  h1 { font-size: 1.85rem; }
+  h1 { font-size: 1.65rem; }
   h2 { font-size: 1.4rem; }
-  .hero { padding-block: var(--space-3); }
+  .hero { padding-block: var(--space-2) var(--space-3); background: none; } /* no curved glow behind the headline on phones */
   .section { padding-block: var(--space-3); }
-  .hero__lead { font-size: 1.1rem; }
+  .hero__lead { font-size: 1rem; margin-bottom: .75rem; }
+  .hero__actions { gap: .6rem; margin-top: .75rem; }
+  .hero__actions .btn { flex: 1 1 calc(50% - .3rem); padding-inline: .5rem; }
+  /* "How it works" becomes a slim strip: only the three short step titles */
+  .hero__panel { padding: .7rem .9rem; box-shadow: none; }
+  .hero__panel h2 { font-size: .95rem; margin: 0 0 .3rem; }
+  .steps { display: flex; flex-wrap: wrap; gap: .15rem .9rem; padding-left: 0; list-style-position: inside; font-size: .92rem; line-height: 1.45; }
+  .steps__more { display: none; }
   .logo__img { height: 34px; }
 
   /* Card: picture + category + price on top, the full product name under them, then the buttons */
   .grid { grid-template-columns: 1fr; gap: .85rem; margin-block: var(--space-2); }
   .card { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto auto; column-gap: .85rem; padding: .9rem; align-content: start; }
   .card__body { display: contents; }
-  /* Share icon sits in the top-right corner of the small photo (photo is 96px wide, card padding .9rem) */
-  .share-btn--card { top: calc(.9rem + .3rem); right: auto; left: calc(.9rem + 96px - 36px - .3rem); width: 36px; height: 36px; }
-  .share-btn--card svg { width: 18px; height: 18px; }
+  /* Share icon sits in the top-right corner of the card, level with the category label, so it never covers the photo */
+  .share-btn--card { top: .55rem; right: .55rem; left: auto; width: 34px; height: 34px; }
+  .share-btn--card svg { width: 17px; height: 17px; }
   .card__image { grid-column: 1; grid-row: 1 / span 3; align-self: start; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
   .card__category { grid-column: 2; grid-row: 1; margin: 0 0 .4rem; }
   .card__price { grid-column: 2; grid-row: 2; font-size: 1.3rem; margin: 0; }
-  .card__note { grid-column: 2; grid-row: 3; align-self: start; font-size: .78rem; margin: .2rem 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card__note { grid-column: 2; grid-row: 3; align-self: start; font-size: .82rem; margin: .2rem 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card__title { grid-column: 1 / -1; grid-row: 4; font-size: 1.02rem; margin: .8rem 0 0; -webkit-line-clamp: 3; line-clamp: 3; }
   .card__title a, .card__title a:hover { text-decoration: none; }
   .card__meta { display: none; }
@@ -86,6 +93,9 @@
   .card__actions .btn--icon { width: 48px; min-height: 48px; }
   .product__actions .btn { flex: 1 1 100%; }
   .product__price { font-size: 1.6rem; }
+}
+@media (max-width: 380px) {
+  .hero__actions .btn { flex: 1 1 100%; }
 }
 @media (max-width: 760px) {
   .filters { gap: .75rem; padding: .75rem; }

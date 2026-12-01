@@ -11,23 +11,30 @@ const card = (name, category, brand, price, updated) => ({
   dataset: { name: name.toLowerCase(), category, brand, price: String(price), updated, search: `${name} ${brand} ${category}`.toLowerCase() }
 });
 
-function setup(search = '', extraCards = 0) {
+// A minimal stand-in for a <select>, so the Brand list can be tested.
+function fakeSelect(values) {
+  const select = { value: '', options: [{ value: '', textContent: 'All brands' }], appendChild(o) { this.options.push(o); }, remove(i) { this.options.splice(i, 1); } };
+  values.forEach((v) => select.options.push({ value: v, textContent: v }));
+  return select;
+}
+
+function setup(search = '', extraCards = 0, brandSelect = null) {
   const cards = [card('Lamp', 'office', 'A', 2400, '2026-10-22'), card('Stand', 'office', 'B', 1850, '2026-10-24'), card('Bottle', 'sports', 'C', 950, '2026-10-20')];
   for (let i = 0; i < extraCards; i++) cards.push(card(`Item ${String(i).padStart(2, '0')}`, 'misc', 'Z', 100 + i, '2026-10-01'));
   const pagerCalls = [];
   const input = (value = '') => ({ value });
   const form = { hidden: true, listeners: {}, addEventListener(t, f) { this.listeners[t] = f; }, reset() { Object.values(this.elements).forEach((e) => { e.value = e.defaultValue || ''; }); },
-    elements: { q: input(), category: input(), brand: input(), min: input(), max: input(), sort: { value: 'default', defaultValue: 'default' } } };
+    elements: { q: input(), category: input(), brand: brandSelect || input(), min: input(), max: input(), sort: { value: 'default', defaultValue: 'default' } } };
   const grid = { hidden: false, order: cards.slice(), querySelectorAll: () => cards, append(...items) { this.order = items; } };
   const count = { textContent: '' };
   const empty = { hidden: true };
   const byId = { 'product-grid': grid, filters: form, 'result-count': count, 'no-results': empty, 'clear-search': { addEventListener() {} }, pagination: {} };
   const window = { location: { search }, KKPager: { render: (el, page, total, onChange) => pagerCalls.push({ page, total, onChange }) } };
-  const sandbox = { window, document: { getElementById: (id) => byId[id], querySelectorAll: () => [] }, URLSearchParams };
+  const sandbox = { window, document: { getElementById: (id) => byId[id], querySelectorAll: () => [], createElement: () => ({}) }, URLSearchParams };
   vm.createContext(sandbox);
   vm.runInContext(read('search.js'), sandbox);
   vm.runInContext(read('products.js'), sandbox);
-  const run = (changes) => { Object.assign(form.elements, Object.fromEntries(Object.entries(changes).map(([k, v]) => [k, { value: v }]))); form.listeners.input(); };
+  const run = (changes) => { Object.assign(form.elements, Object.fromEntries(Object.entries(changes).map(([k, v]) => [k, { value: v }]))); form.listeners.input({ target: form.elements[Object.keys(changes)[0]] }); };
   const names = () => grid.order.filter((c) => !c.hidden).map((c) => c.dataset.name);
   return { form, grid, count, empty, run, names, pagerCalls };
 }
@@ -79,4 +86,25 @@ test('next page shows the next products, a new filter goes back to page 1', () =
 test('no pager is needed for 12 products or fewer', () => {
   const ui = setup('', 9); // 12 products
   assert.strictEqual(ui.pagerCalls[ui.pagerCalls.length - 1].total, 1);
+});
+
+test('the Brand list only offers brands from the chosen category', () => {
+  const brand = fakeSelect(['A', 'B', 'C']);
+  const ui = setup('', 0, brand);
+  const offered = () => brand.options.map((o) => o.value);
+  assert.deepStrictEqual(offered(), ['', 'A', 'B', 'C']);
+  ui.run({ category: 'office' });
+  assert.deepStrictEqual(offered(), ['', 'A', 'B']);
+  ui.run({ category: 'sports' });
+  assert.deepStrictEqual(offered(), ['', 'C']);
+  ui.run({ category: '' });
+  assert.deepStrictEqual(offered(), ['', 'A', 'B', 'C']);
+});
+test('a chosen brand is cleared when the new category does not have it', () => {
+  const brand = fakeSelect(['A', 'B', 'C']);
+  const ui = setup('', 0, brand);
+  ui.run({ category: 'office' });
+  brand.value = 'A';
+  ui.run({ category: 'sports' });
+  assert.strictEqual(brand.value, '');
 });

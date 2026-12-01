@@ -20,7 +20,11 @@ function renderSearchForm(idPrefix, extraClass = '') {
 }
 
 function renderHeader(currentPath) {
-  const links = config.nav
+  // Every visitor gets a direct "Products" link to the page with the filters, even if site.config.js does not list it.
+  const navItems = config.nav.some((item) => item.href === '/products/')
+    ? config.nav
+    : [config.nav[0], { label: 'Products', href: '/products/' }, ...config.nav.slice(1)].filter(Boolean);
+  const links = navItems
     .map((item) => {
       const current = item.href === currentPath ? ' aria-current="page"' : '';
       return `<li><a class="nav__link" href="${item.href}"${current}>${escapeHtml(item.label)}</a></li>`;
@@ -120,19 +124,9 @@ function renderPage({ title, description, path, body, noindex = false, isHome = 
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/responsive.css">
   <link rel="stylesheet" href="/css/animations.css">
-    <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WFR4SPFK');</script>
-  <!-- End Google Tag Manager -->
   ${renderJsonLd(jsonLd)}
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WFR4SPFK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#main">Skip to content</a>
   ${renderHeader(path)}
   <main id="main">

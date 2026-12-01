@@ -50,6 +50,24 @@
     recent: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated)
   };
 
+  // The Brand list only offers brands that have products in the chosen category.
+  const brandSelect = field('brand');
+  const allBrands = brandSelect.options ? Array.from(brandSelect.options).slice(1).map((o) => ({ value: o.value, text: o.textContent })) : [];
+  function refreshBrands() {
+    if (!brandSelect.options) return;
+    const category = field('category').value;
+    const allowed = new Set(cards.filter((c) => !category || c.dataset.category === category).map((c) => c.dataset.brand));
+    const current = brandSelect.value;
+    while (brandSelect.options.length > 1) brandSelect.remove(1);
+    allBrands.filter((b) => allowed.has(b.value)).forEach((b) => {
+      const option = document.createElement('option');
+      option.value = b.value;
+      option.textContent = b.text;
+      brandSelect.appendChild(option);
+    });
+    brandSelect.value = allowed.has(current) ? current : '';
+  }
+
   function apply(keepPage) {
     if (!keepPage) page = 1;
     const filters = {
@@ -95,7 +113,10 @@
     }
   }
 
-  form.addEventListener('input', () => apply(false));
+  form.addEventListener('input', (event) => {
+    if (event && event.target === field('category')) refreshBrands();
+    apply(false);
+  });
   form.addEventListener('submit', (event) => event.preventDefault());
   document.getElementById('clear-search').addEventListener('click', () => {
     field('q').value = '';
@@ -103,7 +124,7 @@
     field('q').focus();
   });
   document.querySelectorAll('[data-reset-filters]').forEach((button) => {
-    button.addEventListener('click', () => { form.reset(); apply(false); });
+    button.addEventListener('click', () => { form.reset(); refreshBrands(); apply(false); });
   });
 
   // On phones the extra filters are tucked away until the button is pressed.
@@ -120,6 +141,7 @@
   if (startQuery) field('q').value = startQuery.slice(0, 100);
   const startPage = parseInt(new URLSearchParams(window.location.search).get('page'), 10);
   if (startPage > 1) page = startPage;
+  refreshBrands();
   form.hidden = false; // the controls are hidden until this script can make them work
   apply(true);
 })();

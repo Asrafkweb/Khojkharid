@@ -46,9 +46,9 @@ function renderHome(products = [], flash = null) {
         <aside class="hero__panel" aria-labelledby="how-title">
           <h2 id="how-title">How KhojKharid works</h2>
           <ol class="steps">
-            <li><strong>Search or browse.</strong> Narrow products by category, brand and price.</li>
-            <li><strong>Compare up to four.</strong> See features and specifications side by side.</li>
-            <li><strong>Check the price on Daraz.</strong> Prices change, so confirm on the seller's page.</li>
+            <li><strong>Search or browse.</strong><span class="steps__more"> Narrow products by category, brand and price.</span></li>
+            <li><strong>Compare up to four.</strong><span class="steps__more"> See features and specifications side by side.</span></li>
+            <li><strong>Check the price on Daraz.</strong><span class="steps__more"> Prices change, so confirm on the seller's page.</span></li>
           </ol>
         </aside>
       </div>
