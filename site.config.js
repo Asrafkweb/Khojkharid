@@ -6,7 +6,7 @@ module.exports = {
   description:
     'KhojKharid helps shoppers in Nepal research and compare products, then check the current price on Daraz.',
   contact: {
-    email: 'info@khojkharid.online',
+    email: 'contact@khojkharid.online',
     whatsappDisplay: '+977 9811016309',
     whatsappDigits: '9779811016309' // digits only, with country code, for the wa.me link
   },
